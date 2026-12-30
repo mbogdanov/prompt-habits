@@ -37,7 +37,7 @@ const SECRET = new RegExp(
     /\b[a-z][a-z\d+.-]*:\/\/[^\s/:@]*:[^\s/@]+@/,
     // The digit keeps "bearer authentication-middleware" out.
     /\bbearer\s+(?=\S*\d)[\w.~+/=-]{16,}/,
-    /\b(?:password|passwd|secret|token|api[_ -]?key|şifre|parola)\s*[:=]\s*\S+/,
+    /\b[\w-]*(?:password|passwd|secret|token|api[_ -]?key|şifre|parola)[\w-]*\s*[:=]\s*\S+/
   ]
     .map((pattern) => pattern.source)
     .join('|'),
