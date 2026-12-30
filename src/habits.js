@@ -23,8 +23,8 @@ const VARIABLES = [
   // Match whole versions before numbers, but leave four-part addresses alone.
   ['version', /(?<![\p{L}\p{N}]|\d\.)\d+\.\d+\.\d+(?![\p{L}\p{N}]|\.\d)/gu],
   ['date', /(?<![\p{L}\p{N}])\d{4}-\d{2}-\d{2}(?![\p{L}\p{N}])/gu],
-  // A Git object name is 7–40 hex characters, with at least one digit.
-  ['commit', /(?<![\p{L}\p{M}\p{N}_])(?=[a-fA-F0-9]{0,39}\d)[a-fA-F0-9]{7,40}(?![\p{L}\p{M}\p{N}_])/gu],
+  // A Git object name is 7–40 hex characters, with at least one digit and one letter a–f.
+  ['commit', /(?<![\p{L}\p{M}\p{N}_])(?=[a-fA-F0-9]{0,39}\d)(?=[a-fA-F0-9]*[a-fA-F])[a-fA-F0-9]{7,40}(?![\p{L}\p{M}\p{N}_])/gu],
   ['number', /(?<![\p{L}\p{N}])\d+(?![\p{L}\p{N}])/gu],
 ];
 

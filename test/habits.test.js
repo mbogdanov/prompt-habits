@@ -211,7 +211,7 @@ test('git commit hashes take one distinct argument', () => {
   assert.deepEqual(variablesOf(template), ['commit', 'commit2', 'commit3']);
   assert.equal(fillTemplate(template, { commit: 'a123456', commit2: 'b123456', commit3: 'c123456' }),
     'compare a123456 with b123456 and c123456');
-  assert.equal(toTemplate('revert (1234567), then PR 42'), 'revert ({commit}), then PR {number}');
+  assert.equal(toTemplate('revert (1234abc), then PR 42'), 'revert ({commit}), then PR {number}');
 });
 
 test('commit hashes do not consume hex words, partial identifiers, dates or paths', () => {
