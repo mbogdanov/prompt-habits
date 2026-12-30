@@ -20,6 +20,8 @@ const VARIABLES = [
   ['path', /(?<![\p{L}\p{N}/])(?:(?:~|\.{1,2})?\/(?:[\w.@-]+\/)*[\w.@-]*\w|(?:[\w.@-]+\/){2,}[\w.@-]*\w|(?:[\w.@-]+\/)?[\w-]+\.(?:[cm]?[jt]sx?|py|go|rs|java|kt|rb|php|cs|cpp|c|h|css|html|json|ya?ml|toml|md|sql|sh|vue|txt|csv|ipynb|swift|dart)\b)/gu],
   // Dockerfile is conventionally named without an extension.
   ['path', /(?<![\p{L}\p{N}_/\-])(?:[\w.@-]+\/)?Dockerfile(?![\p{L}\p{N}_-]|\.[\p{L}\p{N}])/gu],
+  // IPv4 addresses: four numbers 0-255. Versions such as 1.2.3 have three parts.
+  ['ip', /(?<![\p{L}\p{N}])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?![\p{L}\p{N}])/gu],
   // Match whole versions before numbers, but leave four-part addresses alone.
   ['version', /(?<![\p{L}\p{N}]|\d\.)\d+\.\d+\.\d+(?![\p{L}\p{N}]|\.\d)/gu],
   ['date', /(?<![\p{L}\p{N}])\d{4}-\d{2}-\d{2}(?![\p{L}\p{N}])/gu],
@@ -47,7 +49,7 @@ function makeTemplate(text, escapeBraces) {
     );
   }
   const seen = {};
-  return template.replace(/\{\{|\}\}|\{(url|text|path|version|date|commit|number)\}/g, (whole, name) => {
+  return template.replace(/\{\{|\}\}|\{(url|text|path|ip|version|date|commit|number)\}/g, (whole, name) => {
     if (name === undefined) return whole;
     seen[name] = (seen[name] ?? 0) + 1;
     return seen[name] === 1 ? `{${name}}` : `{${name}${seen[name]}}`;

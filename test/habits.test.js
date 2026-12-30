@@ -76,7 +76,7 @@ test('dates and versions respect other variables and dotted addresses', () => {
     toTemplate('PR 7 for 1.2.3 in /docs/2026-12-28.md at https://example.org/1.2.3 "2026-12-28"'),
     'PR {number} for {version} in {path} at {url} {text}',
   );
-  assert.equal(toTemplate('check 192.0.2.1'), 'check {number}.{number2}.{number3}.{number4}');
+  assert.equal(toTemplate('check 192.0.2.1'), 'check {ip}');
 });
 
 test('toTemplate leaves ordinary text alone', () => {
