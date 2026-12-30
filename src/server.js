@@ -74,8 +74,10 @@ export async function createServer({
     },
     async ({ draft, after, limit }) => {
       const saved = store.saved.filter(({ text }) => !store.isHidden(text)).map(({ text }) => text);
-      const found = suggest(await habits(), { draft, after, project, limit, saved });
+      const visible = await habits();
+      const found = suggest(visible, { draft, after, project, limit, saved });
       if (!found.length) {
+        if (draft && visible.length) return reply(`No repeated prompts match "${draft}".`);
         return reply(`No repeated prompts found yet. A prompt counts after being used ${formatUses(minUses)}.`);
       }
       return reply(found.map(({ text, reason }, index) => `${index + 1}. ${text} (${reason})`).join('\n'));

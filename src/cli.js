@@ -55,6 +55,8 @@ async function main() {
 
   if (values.json) return console.log(JSON.stringify(found, null, 2));
   if (!found.length) {
+    const draft = positionals.join(' ');
+    if (draft && habits.length) return console.log(`No repeated prompts match "${draft}".`);
     return console.log(`No repeated prompts found. A prompt counts after being used ${formatUses(minUses)}.`);
   }
   for (const { text, reason } of found) console.log(`${text.replace(/\s+/g, ' ')}\n    ${reason}`);

@@ -88,7 +88,7 @@ test('history braces stay literal over MCP and saved prompt placeholders still w
 
 test('--min-uses sets the cutoff for the list and its empty message', async () => {
   const run = async (...args) => (await promisify(execFile)(process.execPath, [CLI, ...args], { env })).stdout;
-  assert.match(await run('changelog'), /used 3 times/);
+  assert.match(await run('changelog'), /No repeated prompts match "changelog"\./);
   const found = JSON.parse(await run('--min-uses', '2', '--json', 'changelog'));
   assert.equal(found[0].uses, 2);
   assert.match(await run('--min-uses=5'), /used 5 times/);
@@ -100,7 +100,7 @@ test('--min-uses applies to MCP commands and suggestions', async (t) => {
   t.after(() => client.close());
   assert.ok((await promptNames(client)).includes('write-the-changelog'));
   assert.match(await call(client, 'suggest_prompts', { draft: 'changelog' }), /write the changelog/);
-  assert.match(await call(client, 'suggest_prompts', { draft: 'formatting' }), /used 2 times/);
+  assert.match(await call(client, 'suggest_prompts', { draft: 'formatting' }), /No repeated prompts match "formatting"\./);
 });
 
 test('invalid --min-uses fails before listing or starting MCP', async () => {
