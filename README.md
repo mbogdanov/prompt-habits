@@ -7,7 +7,7 @@ Finds the prompts you keep repeating and suggests them inside your LLM app. It w
 - **Your repeated prompts become commands.** Ask for "review PR 12", "review PR 15" and "review PR 31", and you get a `review-pr-number` command that asks for the number.
 - **It knows what you usually ask next.** If you tend to say "commit and push" after "run the tests", it suggests that.
 - **It works across English and Turkish.** "run the tests" one day and "testleri çalıştır" the next count as one habit.
-- **There is nothing to set up.** It reads the history that Claude Code and Codex already keep on your computer.
+- **There is nothing to set up.** It reads the history that Claude Code, Codex and Gemini CLI already keep on your computer.
 
 ## Install
 
@@ -92,7 +92,7 @@ No model is involved, so the same history always gives the same suggestions.
 
 ## Privacy
 
-- It makes no network requests. It reads `history.jsonl` from `~/.claude` and `~/.codex` by default. Set `CLAUDE_CONFIG_DIR` or `CODEX_HOME` to use a different folder for that app.
+- It makes no network requests. It reads `history.jsonl` from `~/.claude` and `~/.codex`, and `logs.json` from `~/.gemini/tmp` for Gemini CLI, by default. Set `CLAUDE_CONFIG_DIR` or `CODEX_HOME` to use a different folder for that app.
 - History is never copied. Only prompts you save or hide are written to `~/.prompt-habits/store.json`.
 - The MCP client sees the suggestions, and may send them to its model like any other tool result.
 - Prompts that contain something shaped like an API key, token or password are skipped. This can't catch every secret.
