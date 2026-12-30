@@ -78,7 +78,7 @@ export async function createServer({
       if (!found.length) {
         return reply(`No repeated prompts found yet. A prompt counts after being used ${formatUses(minUses)}.`);
       }
-      return reply(found.map(({ text, reason }, index) => `${index + 1}. ${text} (${reason})`).join('\n'));
+      return reply(found.map(({ text, reason }, index) => `${index + 1}. ${text.replace(/\s+/g, ' ')} (${reason})`).join('\n'));
     },
   );
 
