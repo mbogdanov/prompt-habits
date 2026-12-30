@@ -247,3 +247,38 @@ test('saved prompts are suggested immediately by MCP and the CLI', async (t) => 
   assert.match(await call(client, 'suggest_prompts', { draft: 'trans' }), /No repeated prompts/);
   assert.deepEqual(JSON.parse(await run('--json', 'trans')), []);
 });
+
+test('two habits with the same command name keep their names when their order changes', async (t) => {
+  const collideHome = await mkdtemp(join(tmpdir(), 'prompt-habits-collide-'));
+  t.after(() => rm(collideHome, { recursive: true, force: true }));
+  await mkdir(join(collideHome, '.claude'));
+  const base = Date.now() - 10 * 86_400_000;
+  const write = async (errors, warnings) => {
+    const lines = [];
+    for (let i = 0; i < errors; i += 1) {
+      lines.push(JSON.stringify({ display: 'run all tests and fix errors', timestamp: base + i * 1000 }));
+    }
+    for (let i = 0; i < warnings; i += 1) {
+      lines.push(JSON.stringify({ display: 'run all tests and fix warnings', timestamp: base + 100_000 + i * 1000 }));
+    }
+    await writeFile(join(collideHome, '.claude', 'history.jsonl'), lines.join('\n'));
+  };
+  const namesForTexts = async () => {
+    const client = new Client({ name: 'test', version: '1.0.0' });
+    await client.connect(new StdioClientTransport({
+      command: process.execPath, args: [CLI, 'mcp'], env: { ...env, HOME: collideHome, USERPROFILE: collideHome },
+    }));
+    const result = {};
+    for (const { name } of (await client.listPrompts()).prompts) {
+      result[name] = (await client.getPrompt({ name })).messages[0].content.text;
+    }
+    await client.close();
+    return result;
+  };
+
+  await write(4, 3);
+  const before = await namesForTexts();
+  assert.deepEqual(Object.values(before).sort(), ['run all tests and fix errors', 'run all tests and fix warnings']);
+  await write(3, 4);
+  assert.deepEqual(await namesForTexts(), before);
+});

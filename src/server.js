@@ -54,9 +54,17 @@ export async function createServer({
     taken.add(name);
     addCommand(name, text, `Saved: ${text}`);
   }
-  const initial = await habits();
-  for (const { text, uses } of initial.slice(0, MAX_COMMANDS)) {
-    addCommand(toName(text, taken), text, `Used ${formatUses(uses)}: ${text}`);
+  const initial = (await habits()).slice(0, MAX_COMMANDS);
+  const bases = new Map();
+  for (const { text } of initial) {
+    const base = toName(text, new Set());
+    bases.set(base, (bases.get(base) ?? 0) + 1);
+  }
+  for (const { id, text, uses } of initial) {
+    // Two habits with the same base name both get a stable ending from their id.
+    const base = toName(text, new Set());
+    if (bases.get(base) > 1 || taken.has(base)) taken.add(base);
+    addCommand(toName(text, taken, id), text, `Used ${formatUses(uses)}: ${text}`);
   }
 
   server.registerTool(
