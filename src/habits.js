@@ -14,6 +14,10 @@ const VARIABLES = [
   ['url', /https?:\/\/[^\s"'<>)]+/gu],
   // Single quotes must start and end outside words: contractions and suffixes are not delimiters.
   ['text', /"[^"\n]+"|`[^`\n]+`|‘(?:[^’\n]|(?<=[\p{L}\p{M}\p{N}])’(?=[\p{L}\p{M}\p{N}]))+’(?![\p{L}\p{M}\p{N}_])|«[^»\n]+»|„[^“\n]+“|“[^”\n]+”|(?<![\p{L}\p{M}\p{N}_'])'(?:[^'\n]|(?<=[\p{L}\p{M}\p{N}])'(?=[\p{L}\p{M}\p{N}]))+'(?![\p{L}\p{M}\p{N}_'])/gu],
+  // Day-first dotted dates and month-first slash dates, before versions and paths.
+  // They stay files when next to a slash or before a file extension.
+  ['date', /(?<![\p{L}\p{N}/])\d{1,2}\.\d{1,2}\.\d{4}(?![\p{L}\p{N}/]|\.[\p{L}\p{N}])/gu],
+  ['date', /(?<![\p{L}\p{N}/])\d{1,2}\/\d{1,2}\/\d{4}(?![\p{L}\p{N}/]|\.[\p{L}\p{N}])/gu],
   // Match a drive or UNC path before the filename alone can become a placeholder.
   ['path', /(?<![\p{L}\p{N}_/\\])(?:[A-Za-z]:[\\/]|\\\\[\p{L}\p{N}_.-]+\\)[\p{L}\p{M}\p{N}_.@/\\-]+(?<![.@])/gu],
   // Needs a leading slash, two slashes or a file extension, so that "and/or" stays text.
