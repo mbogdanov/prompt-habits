@@ -1,0 +1,26 @@
+name: Idea
+description: Suggest something new or an improvement
+title: "idea: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Turkish are both welcome. Türkçe de yazabilirsin.
+
+        Please use a made-up prompt, not your real history.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you want to do
+      description: What would you like prompt-habits to help with?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: A made-up prompt and what you would like to see.
+      placeholder: "When I type `rev`, I would like to see ..."
+    validations:
+      required: true

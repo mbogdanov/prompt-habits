@@ -1,0 +1,53 @@
+name: Bug report
+description: Something does not work as expected
+title: "bug: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Turkish are both welcome. Türkçe de yazabilirsin.
+
+        Please use a made-up prompt, not your real history.
+  - type: input
+    id: prompt
+    attributes:
+      label: A made-up prompt that shows it
+      placeholder: "review PR 12"
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What did you see?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: What did you think would happen?
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version
+      placeholder: "node --version"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11, macOS 15, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      description: For example Claude Code, Codex, or none if you use the command line.
+    validations:
+      required: true
