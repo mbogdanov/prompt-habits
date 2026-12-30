@@ -55,6 +55,7 @@ const NOUNS = [
   ['code', ['code'], ['kod']],
   ['comment', ['comment'], ['yorum']],
   ['commit', ['commit'], ['commit']],
+  ['component', ['component'], ['bileşen']],
   ['database', ['database'], ['veritabanı']],
   ['documentation', ['documentation', 'docs'], ['dokümantasyon']],
   ['email', ['email', 'mail'], ['mail', 'eposta']],
@@ -65,8 +66,11 @@ const NOUNS = [
   ['file', ['file'], ['dosya']],
   ['folder', ['folder'], ['klasör']],
   ['function', ['function'], ['fonksiyon']],
+  ['image', ['image'], ['resim', 'resm']],
   ['line', ['line'], ['satır']],
+  ['menu', ['menu'], ['menü']],
   ['message', ['message'], ['mesaj']],
+  ['package', ['package'], ['paket']],
   ['page', ['page'], ['sayfa']],
   ['pr', ['pr', 'pull request'], ['pr']],
   ['project', ['project'], ['proje']],
@@ -80,6 +84,8 @@ const NOUNS = [
   ['text', ['text'], ['metin', 'metn']],
   ['title', ['title'], ['başlık', 'başlığ']],
   ['turkish', ['turkish'], ['türkçe']],
+  ['variable', ['variable'], ['değişken']],
+  ['window', ['window'], ['pencere']],
 ];
 
 // Words that take no endings.
@@ -116,7 +122,7 @@ function* nounForms(stem) {
     yield [stem, ''];
     return;
   }
-  const softened = /[bcğ]$|metn$/.test(stem);
+  const softened = /[bcğ]$|metn$|resm$/.test(stem);
   const { a } = harmony(stem);
   const plural = `${stem}l${a}r`;
   if (!softened) yield [stem, ''];
