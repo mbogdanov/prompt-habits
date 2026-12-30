@@ -113,6 +113,28 @@ Sürekli tekrar ettiğin promptları bulur ve kullandığın LLM uygulamasının
 claude mcp add --scope user prompt-habits -- npx -y github:u230709007/prompt-habits mcp
 ```
 
+Codex için:
+
+```sh
+codex mcp add prompt-habits -- npx -y github:u230709007/prompt-habits mcp
+```
+
+### Komut satırı
+
+```sh
+npx -y github:u230709007/prompt-habits                       # en çok kullandığın promptlar
+npx -y github:u230709007/prompt-habits rev                   # bir taslağı tamamla
+npx -y github:u230709007/prompt-habits --after "testleri çalıştır" # ondan sonra ne istediğini söyle
+```
+
+`--json` başka araçların okuyabileceği çıktı verir. `--min-uses 2` iki kez kullandığın promptları da listeler; MCP sunucusu için `mcp` komutundan sonra `--min-uses 2` ekle ve sunucuyu yeniden başlat.
+
+### Gizlilik
+
+- Ağa istek göndermez. `~/.claude` ve `~/.codex` klasörlerindeki `history.jsonl` dosyasını okur. Başka bir klasör için `CLAUDE_CONFIG_DIR` veya `CODEX_HOME` ayarla.
+- Geçmişi kopyalamaz. Sadece kaydettiğin veya gizlediğin promptlar `~/.prompt-habits/store.json` dosyasına yazılır.
+- API anahtarı, token veya şifre gibi görünen promptları atlar. Bu her gizli bilgiyi yakalayamaz.
+
 Hata veya önerin varsa [issue aç](https://github.com/u230709007/prompt-habits/issues), Türkçe yazabilirsin.
 
 ## License
