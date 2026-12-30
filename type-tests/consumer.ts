@@ -25,7 +25,7 @@ const parsed: Entry[] = parseHistory<{ display: string; timestamp: number }>(
 );
 const loaded: Promise<Entry[]> = loadHistory({ home: '/synthetic/home' });
 const defaults: Promise<Entry[]> = loadHistory();
-const server: Promise<McpServer> = createServer({ home: '/synthetic/home', storePath: '/synthetic/store.json', project: 'demo', version: '0.1.0' });
+const server: Promise<McpServer> = createServer({ home: '/synthetic/home', storePath: '/synthetic/store.json', project: 'demo', version: '0.1.0', minUses: 2 });
 const defaultServer: Promise<McpServer> = createServer();
 
 // @ts-expect-error Entries need numeric timestamps.
@@ -38,5 +38,7 @@ keyOf(12);
 parseHistory('{}', () => ({ text: 'review PR 12' }));
 // @ts-expect-error Home is a path string.
 loadHistory({ home: 123 });
+// @ts-expect-error minUses is a number.
+createServer({ minUses: 'two' });
 // @ts-expect-error The returned server is not an arbitrary object.
 defaultServer.then((value) => value.notARealMethod());

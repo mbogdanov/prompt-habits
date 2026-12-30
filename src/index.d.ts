@@ -55,4 +55,6 @@ export function createServer(options?: {
   storePath?: string;
   project?: string;
   version?: string;
+  /** Minimum uses before a prompt from history is suggested. */
+  minUses?: number;
 }): Promise<McpServer>;
